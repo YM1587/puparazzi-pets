@@ -1,0 +1,164 @@
+.dog-details-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--spacing-xl);
+    margin-top: var(--spacing-md);
+}
+
+.dog-gallery {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+}
+
+.main-image {
+    width: 100%;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+}
+
+.thumbnail-grid {
+    display: flex;
+    gap: var(--spacing-sm);
+}
+
+.thumbnail {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    opacity: 0.6;
+    transition: opacity 0.2s ease;
+}
+
+.thumbnail.active,
+.thumbnail:hover {
+    opacity: 1;
+    border: 2px solid var(--color-gold);
+}
+
+.dog-info-panel {
+    background-color: var(--color-white);
+    padding: var(--spacing-lg);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    height: fit-content;
+}
+
+.dog-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: var(--spacing-lg);
+    border-bottom: 1px solid #eee;
+    padding-bottom: var(--spacing-md);
+}
+
+.dog-name {
+    font-size: 2.5rem;
+    color: var(--color-text-dark);
+    line-height: 1;
+    margin-bottom: 0.5rem;
+}
+
+.dog-breed-large {
+    font-size: 1.25rem;
+    color: var(--color-text-light);
+}
+
+.dog-price-large {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--color-gold);
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-lg);
+}
+
+.info-item {
+    display: flex;
+    flex-direction: column;
+}
+
+.info-item .label {
+    font-size: 0.8rem;
+    color: var(--color-text-light);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.info-item .value {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--color-text-dark);
+}
+
+.dog-description,
+.health-info {
+    margin-bottom: var(--spacing-lg);
+}
+
+.dog-description h3,
+.health-info h3 {
+    font-size: 1.25rem;
+    margin-bottom: var(--spacing-sm);
+    color: var(--color-text-dark);
+}
+
+.health-info ul {
+    list-style: disc;
+    padding-left: 1.5rem;
+}
+
+.action-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+    margin-bottom: var(--spacing-md);
+}
+
+.btn-whatsapp {
+    background-color: #25D366;
+    color: white;
+    text-align: center;
+    padding: 1rem;
+    border-radius: var(--radius-full);
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.btn-call {
+    background-color: var(--color-text-dark);
+    color: white;
+    text-align: center;
+    padding: 1rem;
+    border-radius: var(--radius-full);
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.trust-note {
+    text-align: center;
+    font-size: 0.9rem;
+    color: var(--color-text-light);
+    background-color: var(--color-bg-light);
+    padding: 0.5rem;
+    border-radius: var(--radius-md);
+}
+
+@media (max-width: 768px) {
+    .dog-details-container {
+        grid-template-columns: 1fr;
+    }
+}

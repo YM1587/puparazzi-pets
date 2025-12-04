@@ -1,0 +1,21 @@
+.page-content {
+    padding-top: 100px;
+    padding-bottom: var(--spacing-xl);
+    min-height: 80vh;
+}
+
+.pagination {
+    display: flex;
+    justify-content: center;
+    gap: var(--spacing-sm);
+    margin-top: var(--spacing-xl);
+}
+
+.pagination .btn {
+    padding: 0.5rem 1rem;
+}
+
+.pagination .btn.disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
