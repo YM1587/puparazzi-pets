@@ -23,8 +23,8 @@ const Footer = () => {
                         <h4>Connect</h4>
                         <ul>
                             <li><a href="#"><AnimatedIcon icon="ewswvzmw" size={20} /> Instagram</a></li>
-                            <li><a href="#"><AnimatedIcon icon="lupuorrc" size={20} /> TikTok</a></li>
-                            <li><a href="#"><AnimatedIcon icon="zpxybbhl" size={20} /> WhatsApp</a></li>
+                            <li><a href="#"><AnimatedIcon icon="ynayazze" size={20} /> TikTok</a></li>
+                            <li><a href="#"><AnimatedIcon icon="qfwytnhb" size={20} /> WhatsApp</a></li>
                         </ul>
                     </div>
                 </div>

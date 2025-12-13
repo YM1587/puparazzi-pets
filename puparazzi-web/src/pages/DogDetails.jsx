@@ -72,7 +72,7 @@ const DogDetails = () => {
 
                     <div className="action-buttons">
                         <a href="https://wa.me/254745037207" target="_blank" rel="noopener noreferrer" className="btn btn-whatsapp">
-                            <span className="icon"><AnimatedIcon icon="zpxybbhl" size={24} /></span> WhatsApp Seller
+                            <span className="icon"><AnimatedIcon icon="qfwytnhb" size={24} /></span> WhatsApp Seller
                         </a>
                         <a href="tel:+254745037207" className="btn btn-call">
                             <span className="icon"><AnimatedIcon icon="rsvfayfn" size={24} /></span> Call Seller
