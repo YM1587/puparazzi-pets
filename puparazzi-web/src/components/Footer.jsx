@@ -22,9 +22,9 @@ const Footer = () => {
                     <div className="footer-section">
                         <h4>Connect</h4>
                         <ul>
-                            <li><a href="#"><AnimatedIcon icon="ewswvzmw" size={20} /> Instagram</a></li>
-                            <li><a href="#"><AnimatedIcon icon="ynayazze" size={20} /> TikTok</a></li>
-                            <li><a href="#"><AnimatedIcon icon="qfwytnhb" size={20} /> WhatsApp</a></li>
+                            <li><a href="#"><AnimatedIcon icon="ewswvzmw" size={32} colors={{ primary: "#D4AF37", secondary: "#8B5A2B" }} /> Instagram</a></li>
+                            <li><a href="#"><AnimatedIcon icon="ynayazze" size={32} colors={{ primary: "#D4AF37", secondary: "#8B5A2B" }} /> TikTok</a></li>
+                            <li><a href="#"><AnimatedIcon icon="qfwytnhb" size={32} colors={{ primary: "#D4AF37", secondary: "#8B5A2B" }} /> WhatsApp</a></li>
                         </ul>
                     </div>
                 </div>

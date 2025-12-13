@@ -24,7 +24,7 @@ const Navbar = () => {
         <nav className={`navbar ${isScrolled ? 'scrolled' : ''}`}>
             <div className="container navbar-content">
                 <Link to="/" className="logo">
-                    <span className="paw-icon"><AnimatedIcon icon="huwchbks" size={32} /></span>
+                    <span className="paw-icon"><AnimatedIcon icon="kdcogpuc" size={40} colors={{ primary: "#D4AF37", secondary: "#8B5A2B" }} /></span>
                     Puparazzi Pets
                 </Link>
 

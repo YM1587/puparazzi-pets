@@ -45,7 +45,7 @@ const Home = () => {
                 <SectionHeader title="Why Choose Us" subtitle="We are committed to ethical breeding and healthy pets" centered />
                 <div className="trust-grid">
                     <TrustBadge
-                        icon="tqywkdcz"
+                        icon="fyutcuil"
                         title="Vaccinated"
                         description="All puppies come with up-to-date vaccinations."
                     />

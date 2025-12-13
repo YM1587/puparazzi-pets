@@ -49,9 +49,9 @@ const Contact = () => {
                         </div>
 
                         <div className="social-links">
-                            <a href="#">Instagram</a>
-                            <a href="#">TikTok</a>
-                            <a href="#">WhatsApp</a>
+                            <a href="#"><AnimatedIcon icon="ewswvzmw" size={40} colors={{ primary: "#ffffff", secondary: "#FDFBF7" }} /></a>
+                            <a href="#"><AnimatedIcon icon="ynayazze" size={40} colors={{ primary: "#ffffff", secondary: "#FDFBF7" }} /></a>
+                            <a href="#"><AnimatedIcon icon="qfwytnhb" size={40} colors={{ primary: "#ffffff", secondary: "#FDFBF7" }} /></a>
                         </div>
                     </div>
                 </div>
