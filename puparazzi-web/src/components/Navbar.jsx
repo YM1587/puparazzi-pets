@@ -21,7 +21,7 @@ const Navbar = () => {
     const isActive = (path) => location.pathname === path ? 'active' : '';
 
     return (
-        <nav className={`navbar ${isScrolled ? 'scrolled' : ''}`}>
+        <nav className={`navbar ${isScrolled ? 'scrolled' : ''} ${isMobileMenuOpen ? 'menu-open' : ''}`}>
             <div className="container navbar-content">
                 <Link to="/" className="logo">
                     <span className="paw-icon"><AnimatedIcon icon="kdcogpuc" size={40} colors={{ primary: "#D4AF37", secondary: "#8B5A2B" }} /></span>
