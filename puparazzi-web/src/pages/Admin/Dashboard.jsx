@@ -1,0 +1,59 @@
+import { Link } from 'react-router-dom';
+import { useDogs } from '../../context/DogContext';
+import './Admin.css';
+
+const Dashboard = () => {
+    const { dogs, deleteDog } = useDogs();
+
+    return (
+        <div className="dashboard-container">
+            <div className="dashboard-header">
+                <h3>Dog Management</h3>
+                <Link to="/admin/add" className="btn btn-primary">Add New Dog</Link>
+            </div>
+
+            <div className="dogs-table-container">
+                <table className="dogs-table">
+                    <thead>
+                        <tr>
+                            <th>Image</th>
+                            <th>Name</th>
+                            <th>Breed</th>
+                            <th>Price</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {dogs.map(dog => (
+                            <tr key={dog.id}>
+                                <td>
+                                    <img src={dog.image} alt={dog.name} className="table-img" />
+                                </td>
+                                <td>{dog.name}</td>
+                                <td>{dog.breed}</td>
+                                <td>${dog.price}</td>
+                                <td>
+                                    <div className="action-buttons">
+                                        <Link to={`/admin/edit/${dog.id}`} className="btn btn-sm btn-outline">Edit</Link>
+                                        <button
+                                            onClick={() => {
+                                                if (window.confirm('Are you sure you want to delete this dog?')) {
+                                                    deleteDog(dog.id);
+                                                }
+                                            }}
+                                            className="btn btn-sm btn-danger"
+                                        >
+                                            Delete
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                        ))}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    );
+};
+
+export default Dashboard;
