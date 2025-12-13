@@ -36,7 +36,7 @@ const Dashboard = () => {
                                 <td>
                                     <div className="action-buttons">
                                         <Link to={`/admin/edit/${dog.id}`} className="btn btn-sm btn-outline flex-center">
-                                            <AnimatedIcon icon="wloilxuq" size={18} trigger="hover" /> Edit
+                                            Edit
                                         </Link>
                                         <button
                                             onClick={() => {
@@ -46,7 +46,7 @@ const Dashboard = () => {
                                             }}
                                             className="btn btn-sm btn-danger flex-center"
                                         >
-                                            <AnimatedIcon icon="gsqxdxog" size={18} trigger="hover" /> Delete
+                                            Delete
                                         </button>
                                     </div>
                                 </td>

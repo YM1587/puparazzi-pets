@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import './DogCard.css';
+import AnimatedIcon from './AnimatedIcon';
 
 const DogCard = ({ dog }) => {
     return (

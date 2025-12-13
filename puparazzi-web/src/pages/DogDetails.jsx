@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { dogs } from '../data/dogsData';
 import SectionHeader from '../components/SectionHeader';
@@ -7,6 +8,9 @@ import './DogDetails.css';
 const DogDetails = () => {
     const { id } = useParams();
     const dog = dogs.find(d => d.id === parseInt(id));
+
+    const [isWhatsAppHovered, setIsWhatsAppHovered] = useState(false);
+    const [isCallHovered, setIsCallHovered] = useState(false);
 
     if (!dog) {
         return (
@@ -71,11 +75,35 @@ const DogDetails = () => {
                     </div>
 
                     <div className="action-buttons">
-                        <a href="https://wa.me/254745037207" target="_blank" rel="noopener noreferrer" className="btn btn-whatsapp">
-                            <span className="icon"><AnimatedIcon icon="qfwytnhb" size={24} /></span> WhatsApp Seller
+                        <a
+                            href="https://wa.me/254745037207"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="btn btn-whatsapp"
+                            onMouseEnter={() => setIsWhatsAppHovered(true)}
+                            onMouseLeave={() => setIsWhatsAppHovered(false)}
+                        >
+                            <span className="icon">
+                                <AnimatedIcon
+                                    icon="qfwytnhb"
+                                    size={24}
+                                    colors={isWhatsAppHovered ? { primary: "#ffffff", secondary: "#ffffff" } : { primary: "#25D366", secondary: "#25D366" }}
+                                />
+                            </span> WhatsApp Seller
                         </a>
-                        <a href="tel:+254745037207" className="btn btn-call">
-                            <span className="icon"><AnimatedIcon icon="rsvfayfn" size={24} /></span> Call Seller
+                        <a
+                            href="tel:+254745037207"
+                            className="btn btn-call"
+                            onMouseEnter={() => setIsCallHovered(true)}
+                            onMouseLeave={() => setIsCallHovered(false)}
+                        >
+                            <span className="icon">
+                                <AnimatedIcon
+                                    icon="rsvfayfn"
+                                    size={24}
+                                    colors={isCallHovered ? { primary: "#ffffff", secondary: "#ffffff" } : { primary: "#1A1A1A", secondary: "#1A1A1A" }}
+                                />
+                            </span> Call Seller
                         </a>
                     </div>
 

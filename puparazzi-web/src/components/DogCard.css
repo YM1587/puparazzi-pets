@@ -1,12 +1,13 @@
 .dog-card {
-    display: block;
     background-color: var(--color-white);
     border-radius: var(--radius-lg);
     overflow: hidden;
-    box-shadow: var(--shadow-sm);
-    transition: all 0.3s ease;
-    text-decoration: none;
-    color: inherit;
+    box-shadow: var(--shadow-md);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    position: relative;
 }
 
 .dog-card:hover {
@@ -16,19 +17,15 @@
 
 .dog-image-container {
     position: relative;
-    padding-top: 75%;
-    /* 4:3 Aspect Ratio */
+    height: 250px;
     overflow: hidden;
 }
 
 .dog-image {
-    position: absolute;
-    top: 0;
-    left: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: transform 0.5s ease;
+    transition: transform 0.3s ease;
 }
 
 .dog-card:hover .dog-image {
@@ -37,25 +34,27 @@
 
 .dog-price {
     position: absolute;
-    bottom: var(--spacing-sm);
-    right: var(--spacing-sm);
-    background-color: rgba(255, 255, 255, 0.9);
-    padding: 0.25rem 0.75rem;
+    bottom: 10px;
+    right: 10px;
+    background-color: rgba(26, 26, 26, 0.8);
+    color: var(--color-white);
+    padding: 0.5rem 1rem;
     border-radius: var(--radius-full);
-    font-weight: 700;
-    color: var(--color-gold);
-    box-shadow: var(--shadow-sm);
+    font-weight: 600;
+    font-size: 0.9rem;
 }
 
 .dog-info {
     padding: var(--spacing-md);
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
 }
 
 .dog-breed {
     font-size: 1.25rem;
-    font-weight: 700;
-    margin-bottom: var(--spacing-xs);
     color: var(--color-text-dark);
+    margin-bottom: var(--spacing-xs);
 }
 
 .dog-details {
@@ -64,24 +63,26 @@
     gap: 0.5rem;
     color: var(--color-text-light);
     font-size: 0.9rem;
-    margin-bottom: var(--spacing-md);
+    margin-bottom: var(--spacing-sm);
 }
 
 .separator {
-    color: #ddd;
+    font-size: 0.5rem;
 }
 
 .btn-view {
+    margin-top: auto;
     width: 100%;
-    padding: 0.5rem;
-    border: 1px solid var(--color-pastel-blue);
-    color: var(--color-pastel-blue);
-    border-radius: var(--radius-md);
+    background-color: transparent;
+    color: var(--color-gold);
+    border: 2px solid var(--color-gold);
+    padding: 0.75rem;
+    border-radius: var(--radius-full);
     font-weight: 600;
     transition: all 0.2s ease;
 }
 
-.dog-card:hover .btn-view {
-    background-color: var(--color-pastel-blue);
+.btn-view:hover {
+    background-color: var(--color-gold);
     color: var(--color-white);
 }

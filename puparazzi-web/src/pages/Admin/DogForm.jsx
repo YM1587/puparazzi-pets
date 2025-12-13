@@ -90,8 +90,60 @@ const DogForm = () => {
                     </div>
 
                     <div className="form-group">
-                        <label>Image URL</label>
-                        <input type="url" name="image" value={formData.image} onChange={handleChange} placeholder="https://..." required />
+                        <label>Dog Image</label>
+                        <div
+                            className="image-upload-container"
+                            onDragOver={(e) => {
+                                e.preventDefault();
+                                e.currentTarget.classList.add('dragging');
+                            }}
+                            onDragLeave={(e) => {
+                                e.preventDefault();
+                                e.currentTarget.classList.remove('dragging');
+                            }}
+                            onDrop={(e) => {
+                                e.preventDefault();
+                                e.currentTarget.classList.remove('dragging');
+                                const file = e.dataTransfer.files[0];
+                                if (file && file.type.startsWith('image/')) {
+                                    const reader = new FileReader();
+                                    reader.onloadend = () => {
+                                        setFormData(prev => ({ ...prev, image: reader.result }));
+                                    };
+                                    reader.readAsDataURL(file);
+                                }
+                            }}
+                            onClick={() => document.getElementById('fileInput').click()}
+                        >
+                            <input
+                                type="file"
+                                id="fileInput"
+                                accept="image/*"
+                                style={{ display: 'none' }}
+                                onChange={(e) => {
+                                    const file = e.target.files[0];
+                                    if (file) {
+                                        const reader = new FileReader();
+                                        reader.onloadend = () => {
+                                            setFormData(prev => ({ ...prev, image: reader.result }));
+                                        };
+                                        reader.readAsDataURL(file);
+                                    }
+                                }}
+                            />
+
+                            {formData.image ? (
+                                <>
+                                    <img src={formData.image} alt="Preview" className="image-preview" />
+                                    <p className="upload-text">Click or Drop to replace image</p>
+                                </>
+                            ) : (
+                                <>
+                                    <span style={{ fontSize: '2rem' }}>🖼️</span>
+                                    <p className="upload-text">Drag & Drop image here or Click to Browse</p>
+                                </>
+                            )}
+                        </div>
                     </div>
 
                     <div className="form-group">
