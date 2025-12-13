@@ -40,12 +40,6 @@
 }
 
 .logout-btn {
-    background-color: #e74c3c;
-    color: white;
-    border: none;
-    padding: 10px;
-    border-radius: 5px;
-    cursor: pointer;
     width: 100%;
 }
 
@@ -152,14 +146,6 @@
 .btn-sm {
     padding: 5px 10px;
     font-size: 0.8rem;
-}
-
-.btn-danger {
-    background-color: #e74c3c;
-    color: white;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
 }
 
 

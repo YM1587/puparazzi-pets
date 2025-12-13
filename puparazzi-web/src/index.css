@@ -109,6 +109,17 @@ ul {
   color: var(--color-white);
 }
 
+.btn-danger {
+  border: 2px solid #e74c3c;
+  color: #e74c3c;
+  background-color: transparent;
+}
+
+.btn-danger:hover {
+  background-color: #e74c3c;
+  color: var(--color-white);
+}
+
 .flex-center {
   display: flex;
   align-items: center;

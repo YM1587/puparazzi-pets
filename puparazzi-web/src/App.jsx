@@ -1,6 +1,5 @@
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
-import Navbar from './components/Navbar';
-import Footer from './components/Footer';
+import MainLayout from './components/MainLayout';
 import Home from './pages/Home';
 import AvailableDogs from './pages/AvailableDogs';
 import DogDetails from './pages/DogDetails';
@@ -16,23 +15,23 @@ function App() {
     <DogProvider>
       <Router>
         <div className="app-container">
-          <Navbar />
-          <main>
-            <Routes>
+          <Routes>
+            {/* Public Routes with Navbar & Footer */}
+            <Route element={<MainLayout />}>
               <Route path="/" element={<Home />} />
               <Route path="/dogs" element={<AvailableDogs />} />
               <Route path="/dogs/:id" element={<DogDetails />} />
               <Route path="/contact" element={<Contact />} />
+            </Route>
 
-              <Route path="/admin/login" element={<Login />} />
-              <Route path="/admin" element={<AdminLayout />}>
-                <Route index element={<Dashboard />} />
-                <Route path="add" element={<DogForm />} />
-                <Route path="edit/:id" element={<DogForm />} />
-              </Route>
-            </Routes>
-          </main>
-          <Footer />
+            {/* Admin Routes (No Main Navbar/Footer) */}
+            <Route path="/admin/login" element={<Login />} />
+            <Route path="/admin" element={<AdminLayout />}>
+              <Route index element={<Dashboard />} />
+              <Route path="add" element={<DogForm />} />
+              <Route path="edit/:id" element={<DogForm />} />
+            </Route>
+          </Routes>
         </div>
       </Router>
     </DogProvider>

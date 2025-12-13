@@ -46,7 +46,7 @@ const AdminLayout = () => {
                     <Link to="/" className="admin-nav-item">View Site</Link>
                 </nav>
                 <div className="admin-footer">
-                    <button onClick={handleLogout} className="logout-btn">Logout</button>
+                    <button onClick={handleLogout} className="btn btn-danger logout-btn">Logout</button>
                 </div>
             </aside>
             <main className="admin-content">
