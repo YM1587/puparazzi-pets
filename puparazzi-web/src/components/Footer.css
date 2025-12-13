@@ -29,6 +29,9 @@
 .footer-section a {
     color: var(--color-text-light);
     transition: color 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
 }
 
 .footer-section a:hover {
