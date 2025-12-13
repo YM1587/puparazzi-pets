@@ -2,11 +2,13 @@ import Hero from '../components/Hero';
 import SectionHeader from '../components/SectionHeader';
 import DogCard from '../components/DogCard';
 import TrustBadge from '../components/TrustBadge';
-import { dogs, breeds } from '../data/dogsData';
+import { useDogs } from '../context/DogContext'; // Import context
+import { breeds } from '../data/dogsData'; // Keep breeds static for now
 import { Link } from 'react-router-dom';
 import './Home.css';
 
 const Home = () => {
+    const { dogs } = useDogs(); // Get dynamic dogs
     const featuredDogs = dogs.slice(0, 4);
 
     return (

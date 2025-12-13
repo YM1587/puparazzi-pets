@@ -1,16 +1,24 @@
 import { useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
-import { dogs } from '../data/dogsData';
+// import { dogs } from '../data/dogsData'; // Removed static import
+import { useDogs } from '../context/DogContext'; // Added Context import
 import SectionHeader from '../components/SectionHeader';
 import AnimatedIcon from '../components/AnimatedIcon';
 import './DogDetails.css';
 
 const DogDetails = () => {
     const { id } = useParams();
+    const { dogs } = useDogs(); // Get dynamic dogs list
     const dog = dogs.find(d => d.id === parseInt(id));
 
     const [isWhatsAppHovered, setIsWhatsAppHovered] = useState(false);
     const [isCallHovered, setIsCallHovered] = useState(false);
+    const [selectedImage, setSelectedImage] = useState(null);
+
+    // Sync selected image when dog loads
+    if (dog && !selectedImage) {
+        setSelectedImage(dog.image);
+    }
 
     if (!dog) {
         return (
@@ -21,15 +29,25 @@ const DogDetails = () => {
         );
     }
 
+
+
+    const displayImages = (dog.gallery && dog.gallery.length > 0) ? dog.gallery : [dog.image, dog.image, dog.image];
+
     return (
         <div className="page-content container">
             <div className="dog-details-container">
                 <div className="dog-gallery">
-                    <img src={dog.image} alt={dog.name} className="main-image" />
+                    <img src={selectedImage || dog.image} alt={dog.name} className="main-image" />
                     <div className="thumbnail-grid">
-                        <img src={dog.image} alt={dog.name} className="thumbnail active" />
-                        <img src={dog.image} alt={dog.name} className="thumbnail" />
-                        <img src={dog.image} alt={dog.name} className="thumbnail" />
+                        {displayImages.map((img, index) => (
+                            <img
+                                key={index}
+                                src={img}
+                                alt={`${dog.name} ${index + 1}`}
+                                className={`thumbnail ${selectedImage === img ? 'active' : ''}`}
+                                onClick={() => setSelectedImage(img)}
+                            />
+                        ))}
                     </div>
                 </div>
 

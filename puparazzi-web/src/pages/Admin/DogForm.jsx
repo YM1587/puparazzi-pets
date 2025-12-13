@@ -15,6 +15,7 @@ const DogForm = () => {
         age: '',
         gender: 'Male',
         image: '',
+        gallery: [],
         description: '',
         location: '',
         seller: '',
@@ -90,7 +91,7 @@ const DogForm = () => {
                     </div>
 
                     <div className="form-group">
-                        <label>Dog Image</label>
+                        <label>Dog Images (First image will be the main cover)</label>
                         <div
                             className="image-upload-container"
                             onDragOver={(e) => {
@@ -104,14 +105,22 @@ const DogForm = () => {
                             onDrop={(e) => {
                                 e.preventDefault();
                                 e.currentTarget.classList.remove('dragging');
-                                const file = e.dataTransfer.files[0];
-                                if (file && file.type.startsWith('image/')) {
+                                const files = Array.from(e.dataTransfer.files).filter(file => file.type.startsWith('image/'));
+
+                                files.forEach(file => {
                                     const reader = new FileReader();
                                     reader.onloadend = () => {
-                                        setFormData(prev => ({ ...prev, image: reader.result }));
+                                        setFormData(prev => {
+                                            const newGallery = [...(prev.gallery || []), reader.result];
+                                            return {
+                                                ...prev,
+                                                gallery: newGallery,
+                                                image: prev.image || reader.result // Set main image if empty
+                                            };
+                                        });
                                     };
                                     reader.readAsDataURL(file);
-                                }
+                                });
                             }}
                             onClick={() => document.getElementById('fileInput').click()}
                         >
@@ -119,29 +128,62 @@ const DogForm = () => {
                                 type="file"
                                 id="fileInput"
                                 accept="image/*"
+                                multiple
                                 style={{ display: 'none' }}
                                 onChange={(e) => {
-                                    const file = e.target.files[0];
-                                    if (file) {
+                                    const files = Array.from(e.target.files);
+                                    files.forEach(file => {
                                         const reader = new FileReader();
                                         reader.onloadend = () => {
-                                            setFormData(prev => ({ ...prev, image: reader.result }));
+                                            setFormData(prev => {
+                                                const newGallery = [...(prev.gallery || []), reader.result];
+                                                return {
+                                                    ...prev,
+                                                    gallery: newGallery,
+                                                    image: prev.image || reader.result
+                                                };
+                                            });
                                         };
                                         reader.readAsDataURL(file);
-                                    }
+                                    });
                                 }}
                             />
 
-                            {formData.image ? (
-                                <>
-                                    <img src={formData.image} alt="Preview" className="image-preview" />
-                                    <p className="upload-text">Click or Drop to replace image</p>
-                                </>
-                            ) : (
+                            {(!formData.gallery || formData.gallery.length === 0) && (
                                 <>
                                     <span style={{ fontSize: '2rem' }}>🖼️</span>
-                                    <p className="upload-text">Drag & Drop image here or Click to Browse</p>
+                                    <p className="upload-text">Drag & Drop images here or Click to Browse</p>
                                 </>
+                            )}
+
+                            {formData.gallery && formData.gallery.length > 0 && (
+                                <div className="image-grid-preview" style={{ display: 'flex', gap: '10px', flexWrap: 'wrap', marginTop: '10px' }}>
+                                    {formData.gallery.map((img, idx) => (
+                                        <div key={idx} style={{ position: 'relative', width: '80px', height: '80px' }}>
+                                            <img src={img} alt="Preview" style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: '5px', border: formData.image === img ? '2px solid #D4AF37' : 'none' }}
+                                                onClick={(e) => { e.stopPropagation(); setFormData(prev => ({ ...prev, image: img })); }}
+                                            />
+                                            <button
+                                                type="button"
+                                                onClick={(e) => {
+                                                    e.stopPropagation();
+                                                    setFormData(prev => {
+                                                        const newGallery = prev.gallery.filter((_, i) => i !== idx);
+                                                        return {
+                                                            ...prev,
+                                                            gallery: newGallery,
+                                                            image: prev.image === img ? (newGallery[0] || '') : prev.image
+                                                        };
+                                                    });
+                                                }}
+                                                style={{ position: 'absolute', top: '-5px', right: '-5px', background: 'red', color: 'white', borderRadius: '50%', width: '20px', height: '20px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '10px' }}
+                                            >X</button>
+                                        </div>
+                                    ))}
+                                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', width: '80px', height: '80px', border: '1px dashed #ccc', borderRadius: '5px' }}>
+                                        <span style={{ fontSize: '20px' }}>+</span>
+                                    </div>
+                                </div>
                             )}
                         </div>
                     </div>

@@ -72,6 +72,51 @@
 .mobile-menu-btn {
     display: none;
     font-size: 1.5rem;
+    color: var(--color-text-dark);
+    z-index: 1001;
+}
+
+.hamburger {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background-color: currentColor;
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.hamburger::before,
+.hamburger::after {
+    content: '';
+    position: absolute;
+    width: 24px;
+    height: 2px;
+    background-color: currentColor;
+    left: 0;
+    transition: all 0.3s ease;
+}
+
+.hamburger::before {
+    top: -8px;
+}
+
+.hamburger::after {
+    top: 8px;
+}
+
+/* Optional: Animate to X when open if we want cool points, but simple is fine */
+.nav-links.open~.mobile-menu-btn .hamburger {
+    background-color: transparent;
+}
+
+.nav-links.open~.mobile-menu-btn .hamburger::before {
+    transform: rotate(45deg);
+    top: 0;
+}
+
+.nav-links.open~.mobile-menu-btn .hamburger::after {
+    transform: rotate(-45deg);
+    top: 0;
 }
 
 @media (max-width: 768px) {
