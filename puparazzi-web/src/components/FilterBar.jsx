@@ -1,4 +1,5 @@
 import './FilterBar.css';
+import AnimatedIcon from './AnimatedIcon';
 
 const FilterBar = ({ filters, onFilterChange }) => {
     return (
@@ -12,7 +13,7 @@ const FilterBar = ({ filters, onFilterChange }) => {
                     onChange={(e) => onFilterChange('search', e.target.value)}
                 />
                 <button className="search-btn">
-                    🔍
+                    <AnimatedIcon icon="msoeawqm" size={20} trigger="hover" />
                 </button>
             </div>
 

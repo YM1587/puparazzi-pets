@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import './Navbar.css';
+import AnimatedIcon from './AnimatedIcon';
 
 const Navbar = () => {
     const [isScrolled, setIsScrolled] = useState(false);
@@ -23,7 +24,7 @@ const Navbar = () => {
         <nav className={`navbar ${isScrolled ? 'scrolled' : ''}`}>
             <div className="container navbar-content">
                 <Link to="/" className="logo">
-                    <span className="paw-icon">🐾</span>
+                    <span className="paw-icon"><AnimatedIcon icon="huwchbks" size={32} /></span>
                     Puparazzi Pets
                 </Link>
 

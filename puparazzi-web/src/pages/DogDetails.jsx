@@ -1,6 +1,7 @@
 import { useParams, Link } from 'react-router-dom';
 import { dogs } from '../data/dogsData';
 import SectionHeader from '../components/SectionHeader';
+import AnimatedIcon from '../components/AnimatedIcon';
 import './DogDetails.css';
 
 const DogDetails = () => {
@@ -71,15 +72,18 @@ const DogDetails = () => {
 
                     <div className="action-buttons">
                         <a href="https://wa.me/254745037207" target="_blank" rel="noopener noreferrer" className="btn btn-whatsapp">
-                            <span className="icon">💬</span> WhatsApp Seller
+                            <span className="icon"><AnimatedIcon icon="zpxybbhl" size={24} /></span> WhatsApp Seller
                         </a>
                         <a href="tel:+254745037207" className="btn btn-call">
-                            <span className="icon">📞</span> Call Seller
+                            <span className="icon"><AnimatedIcon icon="rsvfayfn" size={24} /></span> Call Seller
                         </a>
                     </div>
 
                     <div className="trust-note">
-                        <p>🛡️ Verified Breeder • Health Guarantee</p>
+                        <p className="flex-center">
+                            <AnimatedIcon icon="guqkthkk" size={20} /> Verified Breeder •
+                            <AnimatedIcon icon="guqkthkk" size={20} /> Health Guarantee
+                        </p>
                     </div>
                 </div>
             </div>

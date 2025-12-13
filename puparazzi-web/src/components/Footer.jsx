@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import './Footer.css';
+import AnimatedIcon from './AnimatedIcon';
 
 const Footer = () => {
     return (
@@ -21,9 +22,9 @@ const Footer = () => {
                     <div className="footer-section">
                         <h4>Connect</h4>
                         <ul>
-                            <li><a href="#">Instagram</a></li>
-                            <li><a href="#">TikTok</a></li>
-                            <li><a href="#">WhatsApp</a></li>
+                            <li><a href="#"><AnimatedIcon icon="ewswvzmw" size={20} /> Instagram</a></li>
+                            <li><a href="#"><AnimatedIcon icon="lupuorrc" size={20} /> TikTok</a></li>
+                            <li><a href="#"><AnimatedIcon icon="zpxybbhl" size={20} /> WhatsApp</a></li>
                         </ul>
                     </div>
                 </div>

@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { useDogs } from '../../context/DogContext';
+import AnimatedIcon from '../../components/AnimatedIcon';
 import './Admin.css';
 
 const Dashboard = () => {
@@ -34,16 +35,18 @@ const Dashboard = () => {
                                 <td>Ksh {dog.price.toLocaleString()}</td>
                                 <td>
                                     <div className="action-buttons">
-                                        <Link to={`/admin/edit/${dog.id}`} className="btn btn-sm btn-outline">Edit</Link>
+                                        <Link to={`/admin/edit/${dog.id}`} className="btn btn-sm btn-outline flex-center">
+                                            <AnimatedIcon icon="wloilxuq" size={18} trigger="hover" /> Edit
+                                        </Link>
                                         <button
                                             onClick={() => {
                                                 if (window.confirm('Are you sure you want to delete this dog?')) {
                                                     deleteDog(dog.id);
                                                 }
                                             }}
-                                            className="btn btn-sm btn-danger"
+                                            className="btn btn-sm btn-danger flex-center"
                                         >
-                                            Delete
+                                            <AnimatedIcon icon="gsqxdxog" size={18} trigger="hover" /> Delete
                                         </button>
                                     </div>
                                 </td>

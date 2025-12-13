@@ -1,4 +1,5 @@
 import SectionHeader from '../components/SectionHeader';
+import AnimatedIcon from '../components/AnimatedIcon';
 import './Contact.css';
 
 const Contact = () => {
@@ -19,21 +20,27 @@ const Contact = () => {
 
                         <div className="contact-methods">
                             <div className="method">
-                                <span className="icon">📞</span>
+                                <span className="icon">
+                                    <AnimatedIcon icon="rsvfayfn" size={32} />
+                                </span>
                                 <div>
                                     <h4>Phone</h4>
                                     <p>+254 745 037207</p>
                                 </div>
                             </div>
                             <div className="method">
-                                <span className="icon">📧</span>
+                                <span className="icon">
+                                    <AnimatedIcon icon="tkgyrmwc" size={32} />
+                                </span>
                                 <div>
                                     <h4>Email</h4>
                                     <p>hello@puparazzipets.com</p>
                                 </div>
                             </div>
                             <div className="method">
-                                <span className="icon">📍</span>
+                                <span className="icon">
+                                    <AnimatedIcon icon="surcxhka" size={32} />
+                                </span>
                                 <div>
                                     <h4>Location</h4>
                                     <p>Kisumu, Kenya</p>

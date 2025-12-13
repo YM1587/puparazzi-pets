@@ -108,3 +108,9 @@ ul {
   background-color: var(--color-gold);
   color: var(--color-white);
 }
+
+.flex-center {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
