@@ -70,7 +70,7 @@ const DogForm = () => {
                             <input type="text" name="breed" value={formData.breed} onChange={handleChange} required />
                         </div>
                         <div className="form-group">
-                            <label>Price ($)</label>
+                            <label>Price (Ksh)</label>
                             <input type="number" name="price" value={formData.price} onChange={handleChange} required />
                         </div>
                     </div>

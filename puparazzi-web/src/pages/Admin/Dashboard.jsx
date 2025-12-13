@@ -19,7 +19,7 @@ const Dashboard = () => {
                             <th>Image</th>
                             <th>Name</th>
                             <th>Breed</th>
-                            <th>Price</th>
+                            <th>Price (Ksh)</th>
                             <th>Actions</th>
                         </tr>
                     </thead>
@@ -31,7 +31,7 @@ const Dashboard = () => {
                                 </td>
                                 <td>{dog.name}</td>
                                 <td>{dog.breed}</td>
-                                <td>${dog.price}</td>
+                                <td>Ksh {dog.price.toLocaleString()}</td>
                                 <td>
                                     <div className="action-buttons">
                                         <Link to={`/admin/edit/${dog.id}`} className="btn btn-sm btn-outline">Edit</Link>

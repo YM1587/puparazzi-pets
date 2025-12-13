@@ -35,9 +35,9 @@ const FilterBar = ({ filters, onFilterChange }) => {
                         onChange={(e) => onFilterChange('price', e.target.value)}
                     >
                         <option value="all">Any Price</option>
-                        <option value="under-1000">Under $1000</option>
-                        <option value="1000-2000">$1000 - $2000</option>
-                        <option value="2000+">$2000+</option>
+                        <option value="under-15000">Under Ksh 15,000</option>
+                        <option value="15000-20000">Ksh 15,000 - 20,000</option>
+                        <option value="20000+">Ksh 20,000+</option>
                     </select>
                 </div>
                 <div className="filter-group">

@@ -36,9 +36,9 @@ const AvailableDogs = () => {
             // Price
             if (filters.price !== 'all') {
                 const price = dog.price;
-                if (filters.price === 'under-1000' && price >= 1000) return false;
-                if (filters.price === '1000-2000' && (price < 1000 || price > 2000)) return false;
-                if (filters.price === '2000+' && price <= 2000) return false;
+                if (filters.price === 'under-15000' && price >= 15000) return false;
+                if (filters.price === '15000-20000' && (price < 15000 || price > 20000)) return false;
+                if (filters.price === '20000+' && price <= 20000) return false;
             }
 
             // Age (Simple logic parsing string "3 months")
